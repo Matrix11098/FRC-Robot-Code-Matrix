@@ -1,5 +1,20 @@
 # Matrix · FRC 11098 | Swerve Teleop
 
+## ⚠️ ATTENTION AUX CAN ID
+
+**Vérifie chaque CAN ID dans REV Hardware Client avant de déployer.** Un mauvais ID peut faire bouger le mauvais moteur. Fais le premier essai robot sur cales, roues en l'air.
+
+IDs utilisés par cette branche (`src/main/java/frc/robot/Constants.java`) :
+
+| Module | Traction | Direction | CANcoder |
+| --- | --- | --- | --- |
+| Avant gauche | 8 | 7 | 11 |
+| Avant droite | 6 | 5 | 12 |
+| Arrière gauche | 2 | 1 | 13 |
+| Arrière droite | 4 | 3 | 14 |
+
+**Les IDs ne sont pas les mêmes** dans la branche `swerve-encodeur-roue`. Les rapports de réduction diffèrent aussi : direction 18 ici contre 12,8, traction 5,85 ici contre 8,16.
+
 [English overview](#english-overview) · [Guide de mise en service](GUIDE-CANCODER.md) · [Tests](src/test/java/frc/robot/SwerveSafetyTest.java)
 
 Chaque roue du robot peut **rouler et pivoter indépendamment**. Le pilote peut donc avancer, se déplacer de côté et tourner en même temps. Ce projet Java utilise WPILib 2026 pour calculer la vitesse et l’angle des quatre roues à partir d’une manette Xbox.
