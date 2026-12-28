@@ -1,31 +1,24 @@
-# MAXMotion Example
+# Swerve module bench | WPILib 2026 | Team 11098
 
-## Description
+Open this folder in WPILib VS Code. This is a standalone Teleop diagnostic, never a floor drive program. Deploy Robot Code replaces the running project on the roboRIO. To return to the full robot, disable and redeploy Swerve-Teleop-CANcoder.
 
-This example shows how to perform both position and velocity closed loop control using MAXMotion on a SPARK motor controller.
+## Prepare with power off
 
-### Topics Covered
+Secure the robot on stable stands with all wheels off the ground. Confirm free steering travel and cable clearance. Keep people clear. Resolve any wiring or power faults first. Check that all devices are brushless SPARK MAX controllers with unique IDs as below and no other devices follow them. These settings come from the original project. Inversion is enabled for the two left drives and all steering motors. The test requests brake mode and 20 A smart current limits without persisting its configuration.
 
-* Configuring a SPARK motor controller
-* Position closed loop control with MAXMotion
-* Velocity closed loop control with MAXMotion
-* Closed loop slots
-* Retrieving encoder data
-* Resetting encoder position
+| Hold | Corner | Drive CAN | Steer CAN |
+| --- | --- | --- | --- |
+| A | Front left | 8 | 7 |
+| B | Front right | 6 | 5 |
+| X | Back left | 2 | 1 |
+| Y | Back right | 4 | 3 |
 
-## Usage
+## Run one motor per press
 
-This example assumes a SPARK MAX with a free spinning NEO. The PID values are tuned for this and should be adjusted if a different setup is being used.
+1. With Driver Station disabled, verify the Logitech gamepad in slot 0, XInput mode. Check buttons 1-4 and axes 1 (left Y), 4 (right X). In SmartDashboard check Bench/Left Y, Bench/Right X, and Bench/Button mask (A=1, B=2, X=4, Y=8).
+2. With both sticks centered and buttons released, enable Teleoperated. Look for Ready in Bench/Status.
+3. Hold one face button with sticks centered until armed. Move only one stick gently. Left up/down rolls the wheel (10% duty maximum, 2 seconds). Right left/right turns the module (5% duty maximum, 0.35 seconds). These are open-loop commands, not speed or angle limits. No CANcoders or gyro are used. There is no automatic centering.
+4. Release the button to stop. Disable immediately if motion is unexpected. Release all face buttons and center both sticks between pulses. Disable before approaching the robot. Avoid repeated steering in one direction that could twist cables.
+5. Bench/Active CAN ID is zero when stopped. Bench/Duty shows the request. Bench/<ID>/Config, Healthy and Applied show controller status, not measured wheel travel. Check wiring and configuration with power off if needed. Restart after resolving a configuration failure.
 
-<!-- For information on migrating to SPARK Flex, see our [documentation](). -->
-
-Deploy the program to your roboRIO and load the included `shuffleboard.json` into Shuffleboard. The Shuffleboard layout provides the following:
-
-* A toggle to switch between position and velocity control modes
-* Input sliders to set target position or velocity
-* Output sliders to show actual position and velocity
-* A reset button for the encoder position
-
-### AdvantageScope
-
-To better visualize the motion profile created by MAXMotion, load the included `advantageScope.json` into AdvantageScope. The AdvantageScope layout graphs the target and actual position/velocity.
+The selected motor must pass its configuration and health checks. An unrelated faulty module does not block other corners. The test only checks individual motor response, not steering calibration or drivetrain readiness. Run gradlew.bat test to repeat software tests.
