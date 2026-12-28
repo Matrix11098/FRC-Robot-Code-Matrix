@@ -1,5 +1,20 @@
 # Swerve module bench | WPILib 2026 | Team 11098
 
+## ⚠️ ATTENTION AUX CAN ID
+
+**Vérifie chaque CAN ID dans REV Hardware Client avant de déployer.** Un mauvais ID peut faire bouger le mauvais moteur. Fais le premier essai robot sur cales, roues en l'air.
+
+IDs utilisés par cette branche (`src/main/java/frc/robot/ModuleControl.java`) :
+
+| Module | Traction | Direction |
+| --- | --- | --- |
+| Avant gauche | 8 | 7 |
+| Avant droite | 6 | 5 |
+| Arrière gauche | 2 | 1 |
+| Arrière droite | 4 | 3 |
+
+**Les IDs ne sont pas les mêmes** dans la branche `swerve-encodeur-roue`.
+
 Open this folder in WPILib VS Code. This is a standalone Teleop diagnostic, never a floor drive program. Deploy Robot Code replaces the running project on the roboRIO. To return to the full robot, disable and redeploy Swerve-Teleop-CANcoder.
 
 ## Prepare with power off
